@@ -15,10 +15,11 @@ Event Hubs has no HTTPS/REST **receive** API. For receiving, `https` uses AMQP o
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+Copy-Item .env.sample .env   # then edit .env with your namespace and event hub
 az login
 ```
 
-Settings live in `.env`. Local (SAS) auth is disabled on the namespace, so authentication uses Microsoft Entra ID through `DefaultAzureCredential`. This can be `az login`, a managed identity, or a service principal set with `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET`. The identity needs the **Azure Event Hubs Data Sender** role to send and **Data Receiver** to receive. If SAS auth is enabled on the namespace, you can set `EVENTHUB_CONNECTION_STRING` instead.
+Settings live in `.env`, which is git-ignored. `.env.sample` is the template and documents every setting. Local (SAS) auth is disabled on the namespace, so authentication uses Microsoft Entra ID through `DefaultAzureCredential`. This can be `az login`, a managed identity, or a service principal set with `AZURE_TENANT_ID`, `AZURE_CLIENT_ID` and `AZURE_CLIENT_SECRET`. The identity needs the **Azure Event Hubs Data Sender** role to send and **Data Receiver** to receive. If SAS auth is enabled on the namespace, you can set `EVENTHUB_CONNECTION_STRING` instead.
 
 The namespace firewall must allow your client IP (or run the scripts from inside the VNet or through a private endpoint).
 
